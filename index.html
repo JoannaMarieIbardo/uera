@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UERA - Premium Cap Merch Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            line-height: 1.6;
+        }
+        
+        
+        .navbar {
+            background-color: #000000;
+            color: #ffffff;
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            letter-spacing: 3px;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+        
+        .nav-link:hover {
+            color: #dc143c;
+        }
+        
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #dc143c;
+            color: #ffffff;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        
+        .hero {
+            background-color: #000000;
+            color: #ffffff;
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #cccccc;
+        }
+        
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-primary {
+            background-color: #dc143c;
+            color: #ffffff;
+        }
+        
+        .btn-primary:hover {
+            background-color: #b01030;
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn-secondary {
+            background-color: #000000;
+            color: #ffffff;
+            border: 2px solid #000000;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #dc143c;
+            border-color: #dc143c;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .promo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .promo-card {
+            background-color: #000000;
+            color: #ffffff;
+            padding: 3rem;
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+            border: 2px solid #000000;
+        }
+        
+        .promo-card:hover {
+            transform: translateY(-10px);
+            border: 2px solid #dc143c;
+        }
+        
+        .promo-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .product-card {
+            background-color: #ffffff;
+            border: 2px solid #000000;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .product-card:hover {
+            box-shadow: 0 10px 30px rgba(220, 20, 60, 0.3);
+            transform: translateY(-5px);
+            border-color: #dc143c;
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background-color: #f0f0f0;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-category {
+            color: #666666;
+            margin-bottom: 1rem;
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        
+        .filter-select {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid #000000;
+            background-color: #ffffff;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        
+        .filter-select:focus {
+            outline: none;
+            border-color: #dc143c;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 0.75rem 1.5rem;
+            border: 2px solid #000000;
+            font-size: 1rem;
+            min-width: 250px;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #dc143c;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 2rem;
+            background-color: #ffffff;
+            border: 2px solid #000000;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+        
+        .cart-item-checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #000000;
+        }
+        
+        .select-all-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 1.5rem;
+            background-color: #f9f9f9;
+            border: 2px solid #000000;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .select-all-checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #dc143c;
+        }
+        
+        .cart-item-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border: 1px solid #cccccc;
+        }
+        
+        .cart-item-info {
+            flex: 1;
+        }
+        
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .quantity-btn {
+            width: 35px;
+            height: 35px;
+            border: 2px solid #000000;
+            background-color: #ffffff;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .quantity-btn:hover {
+            background-color: #dc143c;
+            color: #ffffff;
+            border-color: #dc143c;
+        }
+        
+        .remove-btn {
+            background-color: #dc143c;
+            color: #ffffff;
+            border: none;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+        }
+        
+        .remove-btn:hover {
+            background-color: #b01030;
+        }
+
+        .cart-summary {
+            background-color: #f5f5f5;
+            border: 2px solid #000000;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #000000;
+            font-size: 1rem;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #dc143c;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .product-detail-images {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .main-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border: 2px solid #000000;
+        }
+        
+        .thumbnail-container {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .thumbnail {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border: 2px solid #cccccc;
+            cursor: pointer;
+        }
+        
+        .thumbnail.active {
+            border-color: #dc143c;
+            border-width: 3px;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .quantity-selector-btn {
+            width: 45px;
+            height: 45px;
+            border: 2px solid #000000;
+            background-color: #ffffff;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .quantity-selector-btn:hover {
+            background-color: #dc143c;
+            color: #ffffff;
+            border-color: #dc143c;
+        }
+        
+        .quantity-display {
+            font-size: 1.5rem;
+            font-weight: bold;
+            min-width: 60px;
+            text-align: center;
+            padding: 0.5rem;
+            border: 2px solid #000000;
+        }
+        
+        .color-selector {
+            display: flex;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .color-btn {
+            width: 60px;
+            height: 60px;
+            border: 3px solid #cccccc;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .color-btn:hover {
+            transform: scale(1.1);
+            border-color: #000000;
+        }
+        
+        .color-btn.selected {
+            border-color: #000000;
+            border-width: 4px;
+            box-shadow: 0 0 0 2px #dc143c;
+        }
+        
+        .color-btn.black {
+            background-color: #000000;
+        }
+        
+        .color-btn.white {
+            background-color: #ffffff;
+            border-color: #000000;
+        }
+        
+        .color-btn.red {
+            background-color: #dc143c;
+        }
+
+        .order-summary {
+            background-color: #f5f5f5;
+            border: 2px solid #000000;
+            padding: 2rem;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .success-box {
+            background-color: #ffffff;
+            border: 3px solid #000000;
+            padding: 3rem;
+            text-align: center;
+            max-width: 600px;
+            margin: 3rem auto;
+        }
+        
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #dc143c;
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 3rem;
+        }
+        
+        .order-details {
+            background-color: #f5f5f5;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        
+        .order-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .footer {
+            background-color: #000000;
+            color: #ffffff;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-link {
+            color: #cccccc;
+            display: block;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        
+        .footer-link:hover {
+            color: #dc143c;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #333333;
+            color: #999999;
+        }
+        .about-hero {
+            background-color: #000000;
+            color: #ffffff;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .about-content {
+            background-color: #ffffff;
+            border: 2px solid #000000;
+            padding: 3rem;
+            margin: 2rem 0;
+        }
+        
+        .about-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border: 2px solid #000000;
+            margin-bottom: 2rem;
+        }
+        
+        .feature-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+        
+        .feature-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid #eeeeee;
+            display: flex;
+            align-items: start;
+        }
+        
+        .feature-list li:before {
+            content: "✓";
+            font-weight: bold;
+            margin-right: 1rem;
+            font-size: 1.5rem;
+            color: #dc143c;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .contact-card {
+            background-color: #ffffff;
+            border: 2px solid #000000;
+            padding: 2rem;
+        }
+        
+        .contact-info-item {
+            display: flex;
+            align-items: start;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #000000;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            background-color: #000000;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .social-btn:hover {
+            background-color: #000000;
+        }
+
+        .order-card {
+            background-color: #ffffff;
+            border: 2px solid #000000;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1.5rem;
+        }
+        
+        .status-badge {
+            padding: 0.5rem 1.5rem;
+            font-weight: 600;
+            border: 2px solid #000000;
+            background-color: #dc143c;
+            color: #ffffff;
+        }
+ 
+        .login-container {
+            max-width: 500px;
+            margin: 3rem auto;
+        }
+        
+        .login-card {
+            background-color: #ffffff;
+            border: 2px solid #000000;
+            padding: 3rem;
+        }
+        
+        .auth-toggle {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        
+        .auth-link {
+            color: #dc143c;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        
+        .empty-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 2rem;
+            border: 3px solid #000000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .mt-2 {
+            margin-top: 2rem;
+        }
+        
+        .mb-2 {
+            margin-bottom: 2rem;
+        }
+        
+        h1, h2, h3, h4 {
+            margin-bottom: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .two-column,
+            .contact-grid,
+            .order-detail-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .cart-item {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+  
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo" onclick="showPage('home')">UERA</div>
+            <div class="nav-menu">
+                <span class="nav-link" onclick="showPage('home')">Home</span>
+                <span class="nav-link" onclick="showPage('shop')">Shop</span>
+                <span class="nav-link" onclick="showPage('about')">About</span>
+                <span class="nav-link" onclick="showPage('contact')">Contact</span>
+                <span class="nav-link" id="ordersLink" style="display: none;" onclick="showPage('orders')">My Orders</span>
+                <span class="nav-link" id="loginLink" onclick="showPage('login')">Login</span>
+                <span class="nav-link" id="userGreeting" style="display: none;"></span>
+                <span class="nav-link" id="logoutLink" style="display: none;" onclick="logout()">Logout</span>
+                <div class="cart-icon" onclick="showPage('cart')">
+                    🛒
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    
+    <div id="homePage">
+        <div class="hero">
+            <h1>WELCOME TO UERA</h1>
+            <p>Premium Cap Collection - Style Meets Quality</p>
+            <button class="btn btn-primary" onclick="showPage('shop')">Shop Now</button>
+        </div>
+
+        <div class="container">
+            <div class="promo-grid">
+                <div class="promo-card">
+                    <h3>New Collection</h3>
+                    <p>Fresh styles just dropped</p>
+                </div>
+                <div class="promo-card">
+                    <h3>Limited Edition</h3>
+                    <p>Exclusive designs available now</p>
+                </div>
+                <div class="promo-card">
+                    <h3>Affordable</h3>
+                    <p>Quality caps that fit your budget</p>
+                </div>
+            </div>
+
+            <h2 class="text-center" style="font-size: 2.5rem; margin: 3rem 0;">Featured Caps</h2>
+            <div class="product-grid" id="featuredProducts"></div>
+        </div>
+    </div>
+
+   
+    <div id="shopPage" class="hidden">
+        <div class="container">
+            <h1 style="font-size: 3rem; margin-bottom: 2rem;">Shop All Caps</h1>
+            
+            <input type="text" class="search-input" placeholder="Search caps..." id="searchInput" oninput="filterProducts()" style="width: 100%; margin-bottom: 1.5rem;">
+            
+            <div class="filters">
+                <select class="filter-select" id="categoryFilter" onchange="filterProducts()">
+                    <option value="All">All Categories</option>
+                    <option value="Snapback">Snapback</option>
+                    <option value="Trucker">Trucker </option>
+                    <option value="Fitted Cap">Fitted Cap </option>
+                </select>
+                
+                <select class="filter-select" id="priceFilter" onchange="filterProducts()">
+                    <option value="All">All Prices</option>
+                    <option value="Under 800">Under ₱499</option>
+                    <option value="499-799">₱699 - ₱799</option>
+                    <option value="Over 799">Over ₱799</option>
+                </select>
+                
+                <select class="filter-select" id="colorFilter" onchange="filterProducts()">
+                    <option value="All">All Colors</option>
+                    <option value="Black">Black</option>
+                    <option value="Red">Red</option>
+                    <option value="White">White</option>
+                </select>
+            </div>
+
+            <div class="product-grid" id="allProducts"></div>
+        </div>
+    </div>
+
+   
+    <div id="productPage" class="hidden">
+        <div class="container">
+            <button class="btn btn-secondary" onclick="showPage('shop')" style="margin-bottom: 2rem;">← Back to Shop</button>
+            <div class="two-column" id="productDetails"></div>
+        </div>
+    </div>
+
+    
+    <div id="cartPage" class="hidden">
+        <div class="container">
+            <h1 style="font-size: 3rem; margin-bottom: 2rem;">Shopping Cart</h1>
+            <div class="select-all-container" id="selectAllContainer" style="display: none;">
+                <input type="checkbox" id="selectAllCheckbox" class="select-all-checkbox" onchange="toggleSelectAll()">
+                <label for="selectAllCheckbox" style="cursor: pointer; user-select: none;">Select All Items</label>
+            </div>
+            <div id="cartItems"></div>
+            <div id="cartSummary"></div>
+        </div>
+    </div>
+
+    
+    <div id="checkoutPage" class="hidden">
+        <div class="container">
+            <h1 style="font-size: 3rem; margin-bottom: 2rem;">Checkout</h1>
+            <div class="two-column">
+                <div>
+                    <form id="checkoutForm" onsubmit="placeOrder(event)">
+                        <div class="form-group">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" class="form-input" id="customerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email *</label>
+                            <input type="email" class="form-input" id="customerEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number *</label>
+                            <input type="tel" class="form-input" id="customerPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Address *</label>
+                            <input type="text" class="form-input" id="customerAddress" required>
+                        </div>
+                        <div class="two-column">
+                            <div class="form-group">
+                                <label class="form-label">City *</label>
+                                <input type="text" class="form-input" id="customerCity" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Zip Code *</label>
+                                <input type="text" class="form-input" id="customerZip" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Payment Method *</label>
+                            <select class="form-input" id="paymentMethod" required>
+                                <option value="gcash">GCash</option>
+                                <option value="credit">Credit/Debit Card</option>
+                                <option value="cod">Cash on Delivery</option>
+                                <option value="bank">Bank Transfer</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1.5rem;">Place Order</button>
+                    </form>
+                </div>
+                <div>
+                    <div class="order-summary" id="checkoutSummary"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  
+    <div id="confirmationPage" class="hidden">
+        <div class="container">
+            <div class="success-box">
+                <div class="success-icon">✓</div>
+                <h1 style="font-size: 2.5rem;">Order Confirmed!</h1>
+                <p style="font-size: 1.2rem; color: #666; margin: 1rem 0;">Thank you for your purchase</p>
+                <div class="order-details" id="confirmationDetails"></div>
+                <p style="color: #666; margin: 2rem 0;">A confirmation email has been sent to your email address.</p>
+                <div style="display: flex; gap: 1rem; justify-content: center;">
+                    <button class="btn btn-secondary" onclick="showPage('orders')">View Orders</button>
+                    <button class="btn btn-primary" onclick="showPage('shop')">Continue Shopping</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="loginPage" class="hidden">
+        <div class="login-container">
+            <div class="login-card">
+                <h2 class="text-center" style="font-size: 2rem;" id="authTitle">Login</h2>
+                <form id="authForm" onsubmit="handleAuth(event)">
+                    <div class="form-group" id="nameGroup" style="display: none;">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-input" id="authName">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" id="authEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-input" id="authPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;" id="authSubmitBtn">Login</button>
+                </form>
+                <div class="auth-toggle">
+                    <span id="authToggleText">Don't have an account?</span>
+                    <span class="auth-link" onclick="toggleAuthMode()">Register</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="ordersPage" class="hidden">
+        <div class="container">
+            <h1 style="font-size: 3rem; margin-bottom: 2rem;">My Orders</h1>
+            <div id="ordersList"></div>
+        </div>
+    </div>
+
+ 
+    <div id="aboutPage" class="hidden">
+        <div class="about-hero">
+            <h1 style="font-size: 3rem;">About UERA</h1>
+        </div>
+        <div class="container">
+            <div class="about-content">
+                <img src="https://scontent.fmnl4-1.fna.fbcdn.net/v/t39.30808-6/571270948_823654196814750_4973737085995124296_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFug_EGk39D1Ulp9GNj-U5i0uBLqKdQ90PS4Euop1D3Q_yPhIL21UMG-IoW-aDgV5HKLezj9_9AvTsV-XC0oTwp&_nc_ohc=2YrjbpLljyoQ7kNvwGxc1Zh&_nc_oc=AdkF9PsjoHjrbkZbf3rviZHQgEIbBj9JnD9uNa65PcLWsQ2kVF8ysdWcFnipO3mslEO3B8SpOfYsgJMsG8CWuP3U&_nc_zt=23&_nc_ht=scontent.fmnl4-1.fna&_nc_gid=RPD2icm5Y20nidEp88HwbA&oh=00_AfcFlDqM42sIKlqC7tNs6BZ6CUHNcJYVnqe1eD_nWPSq3A&oe=6902395F" alt="UERA Brand" class="about-image">
+                
+                <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem;">
+                    Welcome to UERA! We offer premium caps with a focus on style, comfort, and durability. As a student merch initiative of UE Manila (CCSS), our brand is proudly managed by young, passionate entrepreneurs.
+                </p>
+                
+                <h3 style="font-size: 2rem; margin-top: 3rem;">Why Choose UERA?</h3>
+                <ul class="feature-list">
+                    <li>
+                        <div>
+                            <strong>Premium Quality:</strong> We use only the finest materials for comfort and durability
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <strong>Stylish Designs:</strong> From classic to contemporary, our collection has something for everyone
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <strong>Affordable Pricing:</strong> Quality doesn't have to break the bank
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <strong>Customer Satisfaction:</strong> Your happiness is our top priority
+                        </div>
+                    </li>
+                </ul>
+                
+            </div>
+        </div>
+    </div>
+
+   
+    <div id="contactPage" class="hidden">
+        <div class="container">
+            <h1 class="text-center" style="font-size: 3rem; margin-bottom: 2rem;">Contact Us</h1>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h3 style="font-size: 1.8rem; margin-bottom: 2rem;">Get in Touch</h3>
+                    <form id="contactForm" onsubmit="submitContact(event)">
+                        <div class="form-group">
+                            <label class="form-label">Name</label>
+                            <input type="text" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-input" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                    <div id="contactSuccess" class="hidden" style="background-color: #f0f0f0; padding: 2rem; margin-top: 2rem; text-align: center; border: 2px solid #dc143c;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem; color: #dc143c;">✓</div>
+                        <p style="font-weight: 600;">Message sent successfully! We'll get back to you soon.</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <h3 style="font-size: 1.8rem; margin-bottom: 2rem;">Contact Information</h3>
+                    <div class="contact-info-item">
+                        <div class="contact-icon">✉</div>
+                        <div>
+                            <p style="font-weight: 600;">Email</p>
+                            <p style="color: #666;">support@uera.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon">☎</div>
+                        <div>
+                            <p style="font-weight: 600;">Phone</p>
+                            <p style="color: #666;">+63 917 123 4567</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <p style="font-weight: 600;">Address</p>
+                            <p style="color: #666;">Metro Manila, Philippines</p>
+                        </div>
+                    </div>
+                    <h4 style="margin-top: 2rem; margin-bottom: 1rem; font-weight: 600;">Follow Us</h4>
+                    <div class="social-links">
+                        <div class="social-btn">f</div>
+                        <div class="social-btn">IG</div>
+                        <div class="social-btn">T</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3 style="font-size: 1.8rem; letter-spacing: 2px;">UERA</h3>
+                <p style="color: #999;">Premium cap merchandise for style enthusiasts worldwide.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <span class="footer-link" onclick="showPage('shop')">Shop</span>
+                <span class="footer-link" onclick="showPage('about')">About Us</span>
+                <span class="footer-link" onclick="showPage('contact')">Contact</span>
+            </div>
+            <div class="footer-section">
+                <h4>Customer Service</h4>
+                <span class="footer-link">Shipping & Returns</span>
+                <span class="footer-link">FAQ</span>
+            </div>
+            
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 UERA. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+    
+        const PRODUCTS = [
+            {
+                id: 1,
+                name: "UERA Classic Snapback",
+                price: 499,
+                category: "Snapback",
+                color: "Black",
+                images: ["https://scontent.fmnl4-7.fna.fbcdn.net/v/t39.30808-6/570266128_823562386823931_783583819508329514_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeHQj3XmS19UI0aoyfmRYbcYiRwXTPy-kzuJHBdM_L6TO57ncWaf3ijt5LO9V-EbMUGphUxdJjA8NVwqhkGjlcX9&_nc_ohc=GizvMtMrHfEQ7kNvwFkEvtY&_nc_oc=Adn5EJYW4G21o13D6aflBo6eWxtDwqX7RkLgWM3B5WoPZ_2sMKrjf3gNwmt9HNbcL_UZ1CdZtqNy-LqTtwJOcnVS&_nc_zt=23&_nc_ht=scontent.fmnl4-7.fna&_nc_gid=ib4mvkmwo4GzBLxA6YNiyQ&oh=00_AfeLmYQm4IIa4FduNW_rfAfaONcUM5PssHUNNs2qBV44aw&oe=69022A07", "https://scontent.fmnl4-6.fna.fbcdn.net/v/t39.30808-6/571116055_823562793490557_3911732985609694287_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeH747czKuggtUSl4BCbbZBPsFDbo0D9K8mwUNujQP0ryVlvL2xGr5_SNA67ybj52RTxrxfh_40f916Ghh7H2TYV&_nc_ohc=62qY2LEgtAIQ7kNvwHpceHx&_nc_oc=AdmaI-6tPHw-ACfP1dCbJcbMF7rFQn0d42ngaRqG9EoKmlnXl-2wG4PCUtzV-q5dL9jRMZiK6OI_99lv7VAA_zIA&_nc_zt=23&_nc_ht=scontent.fmnl4-6.fna&_nc_gid=v_2Ot7x_pQdPLJgO90niew&oh=00_Afd-pzqcmHiv67bVVXd_3oGL6rd5VkNI-xnTm1k4Wf0EbQ&oe=69022BE8", "https://scontent.fmnl4-2.fna.fbcdn.net/v/t39.30808-6/570351111_823563693490467_9065224098388256835_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeEWAe6wPwQiAnE9_-FMsNum57SClhcJHtDntIKWFwke0GJfaH_bdeDhFjjTH5WQNAnRZucvS_XEFsXEFXOOV08e&_nc_ohc=BVTEFo-eZAcQ7kNvwGfmtcm&_nc_oc=AdnJWXqlQY6fkHrIt_4XUR1mB8c4OECqJUZxkeT5d5XZ6sVDjWLoJ1I6P197yKw7nCvg8RdcdEyIyVrtGPf8c-DA&_nc_zt=23&_nc_ht=scontent.fmnl4-2.fna&_nc_gid=UsgJ410yYiSd6WOc_Vwj4A&oh=00_AffgfxpevwlQjLY9jKE85Kmei5ZDQK9Qlz705uRZAKOzxw&oe=69023591", "https://scontent.fmnl4-2.fna.fbcdn.net/v/t39.30808-6/571282527_823563826823787_7485054215286389533_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGElN3VwXcis4mMCZBYJYwXaf5UYJaCkb5p_lRgloKRvhtrN4gfp34KIkMDgI1cHktq6XRSeFNK1jEKbjLHpsz4&_nc_ohc=JufRqRTExiQQ7kNvwGqmYpW&_nc_oc=AdkKvQ6vtaU7GtqaLigkQIQ_c2U_f_GKhNcPqjc28DWEtXMT1IaPmBCW07ABvysbm212BqdjXlLw9JrREnb0w9LD&_nc_zt=23&_nc_ht=scontent.fmnl4-2.fna&_nc_gid=NpVtRJucsW-Ytj5gsW67TA&oh=00_Afcx4jy4iNHph2KY-QVoN77LfEIGP-K3xcmmZiwkNvfQDQ&oe=69021CE4", "https://scontent.fmnl4-6.fna.fbcdn.net/v/t39.30808-6/572289543_823562976823872_3436261825151022399_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGBrPqiCNNzm-cKf3Jhf61L0o2bQh2LTWfSjZtCHYtNZ-pkyCZo9SHnYhcVCMhBOXHZBcRsa7zo2GLyTy0ccKNg&_nc_ohc=QP4kjahC7vIQ7kNvwFMZByb&_nc_oc=AdmW4TVcczgwe0Wp5EMLU0f27_lJrF7d1poqTAtJR0Yi9SzZwuaNXR-pgk_lKWwmatBFXinqRvMF5j0eHjEPbA9d&_nc_zt=23&_nc_ht=scontent.fmnl4-6.fna&_nc_gid=l9ADYDLOVpXZm_NdchaX5g&oh=00_AffwYEfhrrpD33CEU5IlXJ8RER6pD-8xyeUSkD76ATdG7Q&oe=69022D5A", "https://scontent.fmnl4-7.fna.fbcdn.net/v/t39.30808-6/568740054_823563613490475_5978183930516164740_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeHLhG05zZmEorern78CJQPhr32KQQvxgRqvfYpBC_GBGvLCCOBwibq7DIcw5eqmfa_IaYCg7FkIfWosCQ07Yqkr&_nc_ohc=jZ2MxlOrLWEQ7kNvwF4h9Z0&_nc_oc=AdkYTA8ryxMcA2RnqlyicD7xCNoN3OnuNV6Z1Y4figBdu_wthywP0SYgK34gm7mFwYLPUlIsurirrYlVz6VgS0Gg&_nc_zt=23&_nc_ht=scontent.fmnl4-7.fna&_nc_gid=Ssx79wRmpmc4hvJfDC0YDQ&oh=00_AfcBFvpZECbisVzi5fMN6Za1Ry_Pgbq0-c3SdCoY_a4XDw&oe=69023D09"],
+                description: "Premium black snapback cap with embroidered UERA logo. Made from high-quality cotton blend for comfort and durability. One size fits all with adjustable strap.",
+                sizes: ["One Size"],
+                featured: true,
+                stock: 50
+            },
+            {
+                id: 2,
+                name: "UERA Trucker Cap ",
+                price: 699,
+                category: "Trucker",
+                color: "White",
+                images: ["https://scontent.fmnl4-6.fna.fbcdn.net/v/t39.30808-6/571186946_823589100154593_8245534361876813292_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeG3d1hvOufRM_tNpvGUBpQNvs1OLPmkvze-zU4s-aS_NxnsSSLUHbx3SdenkDXMxqG8pCbooU9H_LEsELr4pWE7&_nc_ohc=h_Bp0fMmZDQQ7kNvwHrlUn0&_nc_oc=Adnssey0CYh0Txcq0fTswvJvDP1EHYAsT6FCzKnxD1wWIkF_FiUhkXwjDXzThcI8hX4_vpzRnS_KsdRy84MM4Qu9&_nc_zt=23&_nc_ht=scontent.fmnl4-6.fna&_nc_gid=swJJh3Z-IvoFxs7U6PSXaw&oh=00_Afes3OjQMJJ2BEyhDJgfvf-2RytBUXluSn74rDTvwMkl8w&oe=69024509", "https://scontent.fmnl4-7.fna.fbcdn.net/v/t39.30808-6/569521980_823589193487917_8196540376995665559_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFISQcDJIIvzVFtsX9_GN_d8jW161Fx9v_yNbXrUXH2_0fSiOcYEt3zT_20rRwFTnKw7xaet6vqUk-CceWd7YnV&_nc_ohc=S_hbRyCN14sQ7kNvwHdlHtP&_nc_oc=AdmEvhoTV6yzwmqdoBTJ97H2T-QC5xDcYV-2t5CbjwIMnHiTo4dHGEk2bEnqcZQPnGsp8c6V7IOVGYLV3nk8xyWc&_nc_zt=23&_nc_ht=scontent.fmnl4-7.fna&_nc_gid=o-1TnxEbLaGUwkZK0EnLfg&oh=00_Afet-zxRJyhLBN565S4WnnRYtdEtM_kO_kau5Bi-BJ_e0g&oe=6902410B", "https://scontent.fmnl4-1.fna.fbcdn.net/v/t39.30808-6/571228469_823589030154600_5851426899985477383_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeF-vafimIs1ajr5kLnozHQAF00c-GZgjr0XTRz4ZmCOvWDbDlD3se0p85Es0sQu3cXH2Ui67rQV9sthYuBhf1S8&_nc_ohc=xNg0tzs7_D0Q7kNvwFPrcKA&_nc_oc=AdlWug7vj9DQOIqO1Sc9sZozwFEhZzA8-Z1CEyCRPz0LFFLQwHi_AykjpUQQn3AwrXNjyaWQZy5VrnnRWPLd6hT9&_nc_zt=23&_nc_ht=scontent.fmnl4-1.fna&_nc_gid=NG1e2oB7gWc-PxE2PRWLxQ&oh=00_AfcDFAHlBMd2ynmSqm6NGzSc4OeYp9l6kj4b_rBlNw3Kyw&oe=6902396A"],
+                description: "Unstructured red dad hat with adjustable strap. Perfect for everyday wear with a vintage washed finish. One size fits all.",
+                sizes: ["One Size"],
+                featured: true,
+                stock: 35
+            },
+            
+            {
+                id: 4,
+                name: "EURA Fitted Cap",
+                price: 799,
+                category: "Fitted Cap",
+                color: "Red",
+                images: ["https://scontent.fmnl4-4.fna.fbcdn.net/v/t39.30808-6/569809544_823618850151618_2686291340800843115_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeHz71P1do245Vqi4kxyzb37CORkxl9jyuoI5GTGX2PK6hfLp8cDRpvkNdnXgDgB6TLaMTcNTBQgS8G1mMz4DXFl&_nc_ohc=SrHfhbkcMZcQ7kNvwGMikIE&_nc_oc=AdkQ3uEV4evQCh_28OmHqdcKXVgUgaDydg1RyzSNnuz9HBFbIfuULxxrb_mel7asjwac0jRtev3FByEwRonbO204&_nc_zt=23&_nc_ht=scontent.fmnl4-4.fna&_nc_gid=X_UFhvqOCSYgGIoG0cbGfg&oh=00_AffMLw1lWhRYsFyQRU7GEu_KDFw_ByZy5bOh5YiNXawRhQ&oe=69024F0F", "https://scontent.fmnl4-7.fna.fbcdn.net/v/t39.30808-6/571143357_823618650151638_8453614193662215553_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFoGw3FUXI6cblkDQXJuLgrhwTKuEDd-OyHBMq4QN347E1itsaF5LjFuLlSOGtRuLXSxGbnXIhrFW2ZTezBqcGS&_nc_ohc=KaMFvJ7cn_oQ7kNvwH2_5ZP&_nc_oc=AdkTdJRaQTgVHwKzveZGUyZ7p7dvNX2dUpQUAU4PWZR1yi6sFNlcJaUqfhGTcMDzeidqg6iIHoE8zeQeBlcONbQq&_nc_zt=23&_nc_ht=scontent.fmnl4-7.fna&_nc_gid=_aMdRoDCch1dhT1bHJJV1A&oh=00_AfeN1qbIOMs93hXjD9oN4U5_x7SNuHYjppATmRRIV1T9kg&oe=69023109", "https://scontent.fmnl4-2.fna.fbcdn.net/v/t39.30808-6/571319864_823619016818268_5017555286409454689_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeHfDDIV0m8t7CJWSavZgIr_8x3ySNPczADzHfJI09zMALRgZEULvN3doIYX6pbC0CQgzX61dAeBXXIbxSl0LRA1&_nc_ohc=VW3SWSv9tMMQ7kNvwH6fx7K&_nc_oc=AdnDP5YdeRK2zrQ2ennO0eBnlNBDvWNzWDUdjhGHr0Ay4B0qXdakXAMxeIOrcluNH3xkShVHl58v8fxLUSeLTuBU&_nc_zt=23&_nc_ht=scontent.fmnl4-2.fna&_nc_gid=wwzAMWkvWtADl5li-5oNTA&oh=00_AfctyqzxiLF9FCbiYg1jtE-gR0Nz6rgINS4ntarnuQe9fA&oe=69023664"],
+                description: "Exclusive limited edition cap with premium materials and unique design. Only 100 pieces available worldwide. One size fits all.",
+                sizes: ["One Size"],
+                featured: true,
+                stock: 15
+            },
+
+        ];
+
+    
+        let cart = JSON.parse(localStorage.getItem('ueraCart')) || [];
+        let user = JSON.parse(localStorage.getItem('ueraUser')) || null;
+        let orders = JSON.parse(localStorage.getItem('ueraOrders')) || [];
+        let registeredUsers = JSON.parse(localStorage.getItem('ueraRegisteredUsers')) || [];
+        let selectedProduct = null;
+        let selectedQuantity = 1;
+        let selectedColor = null;
+        let isLoginMode = true;
+
+     
+        cart.forEach(item => {
+            if (item.selected === undefined) {
+                item.selected = true;
+            }
+        });
+
+    
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartBadge();
+            updateAuthUI();
+            renderFeaturedProducts();
+            renderAllProducts();
+            showPage('home');
+        });
+
+     
+        function showPage(page) {
+            const pages = ['homePage', 'shopPage', 'productPage', 'cartPage', 'checkoutPage', 'confirmationPage', 'loginPage', 'ordersPage', 'aboutPage', 'contactPage'];
+            pages.forEach(p => document.getElementById(p).classList.add('hidden'));
+            document.getElementById(page + 'Page').classList.remove('hidden');
+            window.scrollTo(0, 0);
+
+            if (page === 'cart') renderCart();
+            if (page === 'checkout') renderCheckout();
+            if (page === 'orders') renderOrders();
+        }
+
+
+        function renderFeaturedProducts() {
+            const container = document.getElementById('featuredProducts');
+            const featured = PRODUCTS.filter(p => p.featured);
+            container.innerHTML = featured.map(product => `
+                <div class="product-card" onclick="viewProduct(${product.id})">
+                    <img src="${product.images[0]}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-category">${product.category} • ${product.color}</div>
+                        <div class="product-price">₱${product.price}</div>
+                        <button class="btn btn-secondary" style="width: 100%;">View Details</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderAllProducts() {
+            filterProducts();
+        }
+
+        function filterProducts() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            const price = document.getElementById('priceFilter').value;
+            const color = document.getElementById('colorFilter').value;
+
+            let filtered = PRODUCTS.filter(product => {
+                if (search && !product.name.toLowerCase().includes(search)) return false;
+                if (category !== 'All' && product.category !== category) return false;
+                if (color !== 'All' && product.color !== color) return false;
+                if (price === 'Under 800' && product.price >= 800) return false;
+                if (price === '800-1000' && (product.price < 800 || product.price > 1000)) return false;
+                if (price === 'Over 1000' && product.price <= 1000) return false;
+                return true;
+            });
+
+            const container = document.getElementById('allProducts');
+            container.innerHTML = filtered.map(product => `
+                <div class="product-card" onclick="viewProduct(${product.id})">
+                    <img src="${product.images[0]}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-category">${product.category} • ${product.color}</div>
+                        <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">${product.stock} in stock</p>
+                        <div class="product-price">₱${product.price}</div>
+                        <button class="btn btn-secondary" style="width: 100%;">View Details</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function viewProduct(id) {
+            selectedProduct = PRODUCTS.find(p => p.id === id);
+            selectedQuantity = 1;
+            selectedColor = selectedProduct.color; 
+            const container = document.getElementById('productDetails');
+            
+            container.innerHTML = `
+                <div class="product-detail-images">
+                    <img src="${selectedProduct.images[0]}" alt="${selectedProduct.name}" class="main-image" id="mainImage">
+                    <div class="thumbnail-container">
+                        ${selectedProduct.images.map((img, index) => `
+                            <img src="${img}" class="thumbnail ${index === 0 ? 'active' : ''}" onclick="changeImage('${img}', this)">
+                        `).join('')}
+                    </div>
+                </div>
+                <div>
+                    <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">${selectedProduct.name}</h1>
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <span style="font-size: 2rem; font-weight: bold;">₱${selectedProduct.price}</span>
+                        <span style="background-color: #f0f0f0; padding: 0.5rem 1rem; border: 2px solid #000;">${selectedProduct.stock} in stock</span>
+                    </div>
+                    <p style="line-height: 1.8; margin-bottom: 2rem; color: #333;">${selectedProduct.description}</p>
+                    
+                    <div style="margin-bottom: 1.5rem;">
+                        <div class="form-label">Category</div>
+                        <p style="color: #666;">${selectedProduct.category}</p>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <div class="form-label">Select Color *</div>
+                        <div class="color-selector">
+                            <div class="color-btn black ${selectedProduct.color === 'Black' ? 'selected' : ''}" 
+                                 onclick="selectColor('Black', this)" 
+                                 title="Black"></div>
+                            <div class="color-btn white ${selectedProduct.color === 'White' ? 'selected' : ''}" 
+                                 onclick="selectColor('White', this)" 
+                                 title="White"></div>
+                            <div class="color-btn red ${selectedProduct.color === 'Red' ? 'selected' : ''}" 
+                                 onclick="selectColor('Red', this)" 
+                                 title="Red"></div>
+                        </div>
+                        <p style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">Selected: <span id="selectedColorText" style="font-weight: 600;">${selectedProduct.color}</span></p>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <div class="form-label">Size</div>
+                        <p style="color: #666; font-weight: 600;">One Size (Adjustable)</p>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <div class="form-label">Quantity</div>
+                        <div class="quantity-selector">
+                            <button class="quantity-selector-btn" onclick="updateProductQuantity(-1)">-</button>
+                            <div class="quantity-display" id="quantityDisplay">1</div>
+                            <button class="quantity-selector-btn" onclick="updateProductQuantity(1)">+</button>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" style="width: 100%; padding: 1.5rem; font-size: 1.1rem;" onclick="addToCartFromProduct()">
+                        Add to Cart
+                    </button>
+                </div>
+            `;
+            showPage('product');
+        }
+
+        function changeImage(src, element) {
+            document.getElementById('mainImage').src = src;
+            document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        function selectColor(color, element) {
+            selectedColor = color;
+            document.querySelectorAll('.color-btn').forEach(btn => btn.classList.remove('selected'));
+            element.classList.add('selected');
+            document.getElementById('selectedColorText').textContent = color;
+        }
+
+        function updateProductQuantity(change) {
+            selectedQuantity = Math.max(1, Math.min(selectedProduct.stock, selectedQuantity + change));
+            document.getElementById('quantityDisplay').textContent = selectedQuantity;
+        }
+
+        function addToCartFromProduct() {
+            if (!selectedColor) {
+                alert('Please select a color!');
+                return;
+            }
+
+            const existingItem = cart.find(item => item.id === selectedProduct.id && item.selectedColor === selectedColor);
+            
+            if (existingItem) {
+                existingItem.quantity += selectedQuantity;
+            } else {
+                cart.push({
+                    ...selectedProduct, 
+                    quantity: selectedQuantity,
+                    selectedColor: selectedColor,
+                    selected: true  
+                });
+            }
+            
+            saveCart();
+            alert(`Added ${selectedQuantity} ${selectedColor} ${selectedProduct.name} to cart!`);
+            selectedQuantity = 1;
+            document.getElementById('quantityDisplay').textContent = 1;
+        }
+
+ 
+        function renderCart() {
+            const itemsContainer = document.getElementById('cartItems');
+            const summaryContainer = document.getElementById('cartSummary');
+            const selectAllContainer = document.getElementById('selectAllContainer');
+
+            console.log('Rendering cart with', cart.length, 'items');
+
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">🛒</div>
+                        <p style="font-size: 1.5rem; color: #666; margin-bottom: 2rem;">Your cart is empty</p>
+                        <button class="btn btn-primary" onclick="showPage('shop')">Continue Shopping</button>
+                    </div>
+                `;
+                summaryContainer.innerHTML = '';
+                selectAllContainer.style.display = 'none';
+                return;
+            }
+
+         
+            selectAllContainer.style.display = 'flex';
+
+            
+            cart.forEach(item => {
+                if (item.selected === undefined) {
+                    item.selected = true;
+                }
+            });
+
+            itemsContainer.innerHTML = cart.map((item, index) => {
+              
+                const imgSrc = item.images && item.images[0] ? item.images[0] : '';
+                const itemName = item.name || 'Unknown Item';
+                const itemColor = item.selectedColor || item.color || 'N/A';
+                const itemPrice = item.price || 0;
+                const itemQty = item.quantity || 1;
+                
+                return `
+                <div class="cart-item">
+                    <input type="checkbox" 
+                           class="cart-item-checkbox" 
+                           ${item.selected ? 'checked' : ''} 
+                           onchange="toggleItemSelection(${index})">
+                    ${imgSrc ? `<img src="${imgSrc}" alt="${itemName}" class="cart-item-image">` : `<div class="cart-item-image" style="background: #f0f0f0; display: flex; align-items: center; justify-content: center;">📦</div>`}
+                    <div class="cart-item-info">
+                        <h3 style="font-size: 1.3rem; font-weight: 600;">${itemName}</h3>
+                        <p style="color: #666;">Color: <strong>${itemColor}</strong> • One Size</p>
+                        <p style="font-weight: bold; margin-top: 0.5rem;">₱${itemPrice}</p>
+                    </div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="updateQuantity(${index}, -1)">-</button>
+                        <span style="font-weight: 600; width: 40px; text-align: center;">${itemQty}</span>
+                        <button class="quantity-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                    </div>
+                    <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
+                </div>
+            `;
+            }).join('');
+
+            
+            updateSelectAllCheckbox();
+
+          
+            const selectedItems = cart.filter(item => item.selected);
+            const selectedTotal = selectedItems.reduce((total, item) => total + (item.price * item.quantity), 0);
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const selectedItemCount = selectedItems.reduce((sum, item) => sum + item.quantity, 0);
+
+            summaryContainer.innerHTML = `
+                <div class="cart-summary">
+                    <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 2px solid #e0e0e0;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Total Items:</span>
+                            <span style="font-weight: 600;">${totalItems}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; color: #dc143c; font-weight: 600;">
+                            <span>Selected Items:</span>
+                            <span>${selectedItemCount}</span>
+                        </div>
+                    </div>
+                    <div class="cart-total">
+                        <span>Total:</span>
+                        <span>₱${selectedTotal}</span>
+                    </div>
+                    <button class="btn btn-primary" 
+                            style="width: 100%; padding: 1.5rem; font-size: 1.1rem;" 
+                            onclick="proceedToCheckout()"
+                            ${selectedItems.length === 0 ? 'disabled' : ''}>
+                        Checkout Selected (${selectedItemCount})
+                    </button>
+                    ${selectedItems.length === 0 ? '<p style="text-align: center; color: #dc143c; margin-top: 1rem; font-size: 0.9rem;">Please select at least one item to checkout</p>' : ''}
+                </div>
+            `;
+        }
+
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            saveCart();
+            renderCart();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            saveCart();
+            renderCart();
+        }
+
+        function getCartTotal() {
+            const selectedItems = cart.filter(item => item.selected);
+            return selectedItems.reduce((total, item) => total + (item.price * item.quantity), 0);
+        }
+
+        function saveCart() {
+            localStorage.setItem('ueraCart', JSON.stringify(cart));
+            console.log('Cart saved:', cart);
+            updateCartBadge();
+        }
+
+        function updateCartBadge() {
+            const badge = document.getElementById('cartBadge');
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            badge.textContent = count;
+        }
+
+       
+        function toggleSelectAll() {
+            const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+            const isChecked = selectAllCheckbox.checked;
+            
+            cart.forEach(item => {
+                item.selected = isChecked;
+            });
+            
+            saveCart();
+            renderCart();
+        }
+
+        function toggleItemSelection(index) {
+            cart[index].selected = !cart[index].selected;
+            saveCart();
+            renderCart();
+        }
+
+        function updateSelectAllCheckbox() {
+            const selectAllCheckbox = document.getElementById('selectAllCheckbox');
+            const allSelected = cart.length > 0 && cart.every(item => item.selected);
+            const someSelected = cart.some(item => item.selected);
+            
+            selectAllCheckbox.checked = allSelected;
+            selectAllCheckbox.indeterminate = someSelected && !allSelected;
+        }
+
+        function proceedToCheckout() {
+            const selectedItems = cart.filter(item => item.selected);
+            
+            if (selectedItems.length === 0) {
+                alert('Please select at least one item to checkout');
+                return;
+            }
+            
+            // Check if user is logged in
+            if (!user) {
+                alert('Please register or login to proceed with checkout. Your cart items will be saved!');
+                showPage('auth');
+                return;
+            }
+            
+            showPage('checkout');
+        }
+
+      
+        function renderCheckout() {
+            if (user) {
+                document.getElementById('customerName').value = user.name;
+                document.getElementById('customerEmail').value = user.email;
+            }
+
+            const summaryContainer = document.getElementById('checkoutSummary');
+            const selectedItems = cart.filter(item => item.selected);
+            const total = getCartTotal();
+            
+            summaryContainer.innerHTML = `
+                <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem;">Order Summary</h3>
+                ${selectedItems.map(item => `
+                    <div class="order-item">
+                        <span>${item.name} (${item.selectedColor}) x ${item.quantity}</span>
+                        <span style="font-weight: 600;">₱${item.price * item.quantity}</span>
+                    </div>
+                `).join('')}
+                <div style="border-top: 2px solid #000; margin-top: 1.5rem; padding-top: 1.5rem;">
+                    <div style="display: flex; justify-content: space-between; font-size: 1.5rem; font-weight: bold;">
+                        <span>Total:</span>
+                        <span>₱${total}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function placeOrder(event) {
+            event.preventDefault();
+            
+            const selectedItems = cart.filter(item => item.selected);
+            
+            if (selectedItems.length === 0) {
+                alert('No items selected for checkout');
+                return;
+            }
+            
+            const order = {
+                id: Date.now(),
+                date: new Date().toISOString(),
+                items: selectedItems.map(item => ({...item})), // Only selected items
+                total: getCartTotal(),
+                status: 'Processing',
+                name: document.getElementById('customerName').value,
+                email: document.getElementById('customerEmail').value,
+                phone: document.getElementById('customerPhone').value,
+                address: document.getElementById('customerAddress').value,
+                city: document.getElementById('customerCity').value,
+                zip: document.getElementById('customerZip').value,
+                paymentMethod: document.getElementById('paymentMethod').value
+            };
+
+            orders.push(order);
+            localStorage.setItem('ueraOrders', JSON.stringify(orders));
+            
+            renderConfirmation(order);
+            
+            cart = cart.filter(item => !item.selected);
+            saveCart();
+            showPage('confirmation');
+        }
+
+        function renderConfirmation(order) {
+            const container = document.getElementById('confirmationDetails');
+            container.innerHTML = `
+                <div class="order-detail-grid">
+                    <div>
+                        <p style="color: #666; margin-bottom: 0.5rem;">Order Number</p>
+                        <p style="font-weight: bold;">#${order.id}</p>
+                    </div>
+                    <div>
+                        <p style="color: #666; margin-bottom: 0.5rem;">Total Amount</p>
+                        <p style="font-weight: bold; color: #dc143c;">₱${order.total}</p>
+                    </div>
+                    <div>
+                        <p style="color: #666; margin-bottom: 0.5rem;">Estimated Delivery</p>
+                        <p style="font-weight: bold;">3-5 Business Days</p>
+                    </div>
+                    <div>
+                        <p style="color: #666; margin-bottom: 0.5rem;">Status</p>
+                        <p style="font-weight: bold; color: #dc143c;">${order.status}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+      
+        function renderOrders() {
+            const container = document.getElementById('ordersList');
+            
+            if (orders.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">📦</div>
+                        <p style="font-size: 1.5rem; color: #666; margin-bottom: 2rem;">No orders yet</p>
+                        <button class="btn btn-primary" onclick="showPage('shop')">Start Shopping</button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = orders.slice().reverse().map(order => `
+                <div class="order-card">
+                    <div class="order-header">
+                        <div>
+                            <h3 style="font-size: 1.5rem;">Order #${order.id}</h3>
+                            <p style="color: #666;">${new Date(order.date).toLocaleDateString()}</p>
+                        </div>
+                        <div class="status-badge">${order.status}</div>
+                    </div>
+                    ${order.items.map(item => `
+                        <div style="display: flex; justify-content: space-between; color: #333; margin-bottom: 0.5rem;">
+                            <span>${item.name} (${item.selectedColor || item.color}) x ${item.quantity}</span>
+                            <span>₱${item.price * item.quantity}</span>
+                        </div>
+                    `).join('')}
+                    <div style="border-top: 2px solid #000; margin-top: 1.5rem; padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 1.3rem; font-weight: bold;">Total: ₱${order.total}</span>
+                        <div style="text-align: right; color: #666; font-size: 0.9rem;">
+                            <p>Payment: ${order.paymentMethod.toUpperCase()}</p>
+                            <p>Delivery: 3-5 Business Days</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+       
+        function toggleAuthMode() {
+            isLoginMode = !isLoginMode;
+            document.getElementById('authTitle').textContent = isLoginMode ? 'Login' : 'Register';
+            document.getElementById('authSubmitBtn').textContent = isLoginMode ? 'Login' : 'Register';
+            document.getElementById('nameGroup').style.display = isLoginMode ? 'none' : 'block';
+            document.getElementById('authToggleText').textContent = isLoginMode ? "Don't have an account?" : "Already have an account?";
+            document.querySelector('.auth-link').textContent = isLoginMode ? 'Register' : 'Login';
+            
+            if (!isLoginMode) {
+                document.getElementById('authName').required = true;
+            } else {
+                document.getElementById('authName').required = false;
+            }
+        }
+
+        function handleAuth(event) {
+            event.preventDefault();
+            const email = document.getElementById('authEmail').value;
+            const password = document.getElementById('authPassword').value;
+            const name = isLoginMode ? '' : document.getElementById('authName').value;
+            
+            if (isLoginMode) {
+                
+                const existingUser = registeredUsers.find(u => u.email === email && u.password === password);
+                
+                if (existingUser) {
+                    user = { name: existingUser.name, email: existingUser.email };
+                    localStorage.setItem('ueraUser', JSON.stringify(user));
+                    updateAuthUI();
+                    showPage('home');
+                    alert('Login successful!');
+                } else {
+                    alert('Invalid email or password. Please try again or register.');
+                }
+            } else {
+               
+                const emailExists = registeredUsers.find(u => u.email === email);
+                
+                if (emailExists) {
+                    alert('This email is already registered. Please login instead.');
+                } else {
+                   
+                    const newUser = { name, email, password };
+                    registeredUsers.push(newUser);
+                    localStorage.setItem('ueraRegisteredUsers', JSON.stringify(registeredUsers));
+                    
+                    
+                    user = { name, email };
+                    localStorage.setItem('ueraUser', JSON.stringify(user));
+                    updateAuthUI();
+                    showPage('home');
+                    alert('Registration successful! You are now logged in.');
+                }
+            }
+        }
+
+        function logout() {
+            user = null;
+            localStorage.removeItem('ueraUser');
+            updateAuthUI();
+            showPage('home');
+        }
+
+        function updateAuthUI() {
+            if (user) {
+                document.getElementById('loginLink').style.display = 'none';
+                document.getElementById('userGreeting').style.display = 'inline';
+                document.getElementById('userGreeting').textContent = `Hi, ${user.name}`;
+                document.getElementById('logoutLink').style.display = 'inline';
+                document.getElementById('ordersLink').style.display = 'inline';
+            } else {
+                document.getElementById('loginLink').style.display = 'inline';
+                document.getElementById('userGreeting').style.display = 'none';
+                document.getElementById('logoutLink').style.display = 'none';
+                document.getElementById('ordersLink').style.display = 'none';
+            }
+        }
+
+        function submitContact(event) {
+            event.preventDefault();
+            document.getElementById('contactForm').style.display = 'none';
+            document.getElementById('contactSuccess').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('contactForm').reset();
+                document.getElementById('contactForm').style.display = 'block';
+                document.getElementById('contactSuccess').classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
